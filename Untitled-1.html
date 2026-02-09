@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Controle de Ganhos</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+    }
+
+    th {
+        background: #222;
+        color: white;
+    }
+
+    input {
+        width: 100%;
+        border: none;
+        text-align: center;
+        background: transparent;
+    }
+
+    button {
+        padding: 8px 14px;
+        margin: 10px 0;
+        cursor: pointer;
+    }
+
+    .delete {
+        color: red;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>📊 Controle Financeiro</h2>
+
+<button onclick="addRow()">➕ Adicionar linha</button>
+
+<table id="tabela">
+    <thead>
+        <tr>
+            <th>DIA</th>
+            <th>CLIENTE</th>
+            <th>GANHOS</th>
+            <th>GASTOS</th>
+            <th>LUCROS</th>
+            <th>❌</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- linhas geradas pelo JS -->
+    </tbody>
+</table>
+
+<script>
+const dadosPadrao = [
+    ["03/02", "Daniel 3130", 200, 20],
+    ["03/02", "Luana 3150", 350, 170],
+    ["04/02", "Ana n. Rey 805", 2700, 1890],
+    ["04/02", "Sandra 1451", 70, 0],
+    ["05/02", "Ana m. Rey 805", 0, 700],
+    ["06/02", "Ana m. Rey 805", 2000, 700],
+    ["07/02", "Larissa Brava", 280, 30],
+    ["07/02", "Sandra 1451", 470, 300],
+    ["07/02", "Ana m. Rey 805", 1200, 0]
+];
+
+function criarLinha(dia="", cliente="", ganhos=0, gastos=0) {
+    const tbody = document.querySelector("#tabela tbody");
+    const row = document.createElement("tr");
+
+    const lucro = ganhos - gastos;
+
+    row.innerHTML = `
+        <td><input value="${dia}"></td>
+        <td><input value="${cliente}"></td>
+        <td><input type="number" value="${ganhos}" oninput="calcular(this)"></td>
+        <td><input type="number" value="${gastos}" oninput="calcular(this)"></td>
+        <td class="lucro">${lucro}v</td>
+        <td class="delete" onclick="this.parentElement.remove()">X</td>
+    `;
+
+    tbody.appendChild(row);
+}
+
+function addRow() {
+    criarLinha();
+}
+
+function calcular(input) {
+    const row = input.parentElement.parentElement;
+    const ganhos = Number(row.children[2].querySelector("input").value) || 0;
+    const gastos = Number(row.children[3].querySelector("input").value) || 0;
+    row.querySelector(".lucro").innerText = (ganhos - gastos) + "v";
+}
+
+// carregar dados padrão
+dadosPadrao.forEach(d =>
+    criarLinha(d[0], d[1], d[2], d[3])
+);
+</script>
+
+</body>
+</html>
